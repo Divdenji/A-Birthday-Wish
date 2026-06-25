@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A magical interactive birthday journey made with love."
+    />
+    <meta name="theme-color" content="#f8b9cc" />
+    <title>A Little Birthday Magic ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="cursor-heart" aria-hidden="true">♥</div>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <button
+      class="sound-toggle glass"
+      id="soundToggle"
+      aria-label="Unmute background music"
+      aria-pressed="false"
+      title="Toggle music"
+    >
+      <span class="sound-icon">♪</span>
+      <span class="sound-label">music</span>
+    </button>
+
+    <div class="progress-dots glass" aria-hidden="true">
+      <span class="progress-dot active" data-page="welcome"></span>
+      <span class="progress-dot" data-page="song"></span>
+      <span class="progress-dot" data-page="balloons"></span>
+      <span class="progress-dot" data-page="cake"></span>
+      <span class="progress-dot" data-page="letter"></span>
+    </div>
+
+    <!-- Loading screen -->
+    <section class="loader-screen active" id="loader" aria-live="polite">
+      <div class="loader-aurora"></div>
+      <div class="loader-card glass">
+        <div class="loader-heart">♥</div>
+        <h1>Loading something made with love...</h1>
+        <div class="loading-row">
+          <div class="cat cat-loader" aria-hidden="true">
+            <span class="cat-ear left"></span><span class="cat-ear right"></span>
+            <span class="cat-face">• ᴗ •</span>
+            <span class="cat-paw">ฅ</span>
+          </div>
+          <div class="loading-track">
+            <div class="loading-fill"></div>
+            <div class="loading-sparkle">✦</div>
+          </div>
+        </div>
+        <p class="loader-whisper">tying tiny bows • collecting sparkles • warming hugs</p>
+      </div>
+    </section>
+
+    <main id="journey" aria-live="polite">
+      <!-- PAGE 1 -->
+      <section class="page welcome-page" id="welcome" data-page="welcome">
+        <div class="ambient-layer welcome-ambient" aria-hidden="true"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="welcome-slide slide-one active">
+          <div class="hero-copy">
+            <span class="eyebrow">a little surprise for you</span>
+            <h1>Hey Love <span class="beat">♥</span></h1>
+            <h2>It’s your birthday!</h2>
+            <p>And I made something special for my most special person.</p>
+            <p class="soft-copy">I hope this little surprise makes you smile.</p>
+            <div class="waving-cat sticker" aria-label="A cute waving cat">
+              <span class="cat-bow">୨୧</span>
+              <span class="cat-head">／ᐠ｡ꞈ｡ᐟ＼</span>
+              <span class="cat-wave">ฅ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="welcome-slide slide-two">
+          <div class="question-card glass">
+            <span class="mini-sparkles">✦　˚　✧</span>
+            <h2>I have something waiting<br />just for you...</h2>
+            <p>Do you wanna see what it is?</p>
+            <button class="magic-button" id="startJourney">
+              <span>✨ Yayyy!!</span>
+            </button>
+            <div class="paw-trail" aria-hidden="true">🐾　　🐾　　🐾</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="page song-page" id="song" data-page="song" hidden>
+        <div class="music-notes" aria-hidden="true"></div>
+        <div class="vinyl-glow"></div>
+        <div class="song-layout">
+          <div class="section-intro">
+            <span class="eyebrow">one song, one memory</span>
+            <h1>Before we continue...</h1>
+            <p>Let’s listen to one of your favorite songs <span class="beat">♥</span></p>
+          </div>
+
+          <div class="music-card glass">
+            <div class="album-wrap">
+              <div class="album-art">
+                <div class="album-moon">☾</div>
+                <div class="album-silhouette">♡</div>
+                <div class="album-stars">✦ ˚ · . ✧</div>
+              </div>
+              <div class="vinyl"></div>
+            </div>
+
+            <div class="track-info">
+              <span class="now-playing">NOW PLAYING</span>
+              <h2>Our Favorite Song</h2>
+              <p>Humnava ♡</p>
+            </div>
+
+            <div class="player">
+              <button class="player-button" id="songPlay" aria-label="Play favorite song">
+                <span class="play-symbol">▶</span>
+              </button>
+              <div class="player-progress-wrap">
+                <input
+                  id="songProgress"
+                  class="player-progress"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="Song progress"
+                />
+                <div class="player-time">
+                  <span id="songCurrent">0:00</span>
+                  <span id="songDuration">0:24</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Replace the src below with your real song file. -->
+          <audio id="favoriteSong" preload="metadata">
+            <source src="assets/favorite-song.mp3" type="audio/mpeg" />
+          </audio>
+
+          <button class="text-button continue-song" id="continueSong">
+            Continue <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="page balloon-page" id="balloons" data-page="balloons" hidden>
+        <div class="sky-gradient"></div>
+        <div class="sun-glow"></div>
+        <div class="cloud game-cloud c1"></div>
+        <div class="cloud game-cloud c2"></div>
+        <div class="cloud game-cloud c3"></div>
+        <div class="birds" aria-hidden="true">⌁　⌁　　　⌁</div>
+        <div class="flower-field" aria-hidden="true"></div>
+        <div class="corner-cat left-cat" aria-label="A cat watching the balloons">ᓚᘏᗢ</div>
+        <div class="corner-cat right-cat" aria-label="A cat watching the balloons">ᗢᘏᓗ</div>
+
+        <div class="game-header glass">
+          <div>
+            <span class="eyebrow">tiny birthday mission</span>
+            <h1>Pop some joy!</h1>
+          </div>
+          <div class="balloon-counter"><span id="balloonCount">0</span> / 5 <small>Balloons</small></div>
+        </div>
+        <p class="game-hint">Tap the floating balloons before they escape! 🎈</p>
+        <div class="balloon-field" id="balloonField" aria-label="Balloon popping game"></div>
+
+        <div class="game-success glass" id="gameSuccess" role="status" aria-hidden="true">
+          <div class="dancing-cats">₍^. .^₎⟆　♪　₍^. .^₎⟆</div>
+          <h1>Yayyyy!!</h1>
+          <h2>You did it!!</h2>
+          <p>Happy Birthday Princess <span class="beat">♥</span></p>
+        </div>
+      </section>
+
+      <!-- PAGE 4 -->
+      <section class="page cake-page" id="cake" data-page="cake" hidden>
+        <div class="party-lights" aria-hidden="true"></div>
+        <div class="party-garland" aria-hidden="true">
+          <span>▼</span><span>▼</span><span>▼</span><span>▼</span><span>▼</span><span>▼</span><span>▼</span>
+        </div>
+        <div class="gift gift-one" aria-hidden="true">🎁</div>
+        <div class="gift gift-two" aria-hidden="true">🎁</div>
+        <div class="party-cat party-cat-one" aria-label="Cat in a birthday hat">△<br />ฅ^•ﻌ•^ฅ</div>
+        <div class="party-cat party-cat-two" aria-label="Cat in a birthday hat">△<br />ฅ^•ﻌ•^ฅ</div>
+
+        <div class="cake-copy">
+          <span class="eyebrow">the wish room</span>
+          <h1 id="cakeTitle">First, let’s light the candles</h1>
+          <p id="cakeInstruction">Drag the little lighter to the candle flames.</p>
+        </div>
+
+        <div class="cake-stage" id="cakeStage">
+          <div class="table"></div>
+          <div class="cake-wrap" id="cakeWrap">
+            <div class="candles">
+              <div class="candle"><span class="wick"></span><span class="flame"></span></div>
+              <div class="candle tall"><span class="wick"></span><span class="flame"></span></div>
+              <div class="candle"><span class="wick"></span><span class="flame"></span></div>
+            </div>
+            <div class="smoke-wrap" aria-hidden="true">
+              <span class="smoke"></span><span class="smoke"></span><span class="smoke"></span>
+            </div>
+            <div class="cake-3d" id="cakeObject">
+              <div class="cake-top">
+                <span class="berry b1"></span><span class="berry b2"></span><span class="berry b3"></span>
+                <span class="berry b4"></span><span class="berry b5"></span>
+              </div>
+              <div class="cake-side">
+                <div class="icing-drip d1"></div><div class="icing-drip d2"></div>
+                <div class="icing-drip d3"></div><div class="icing-drip d4"></div>
+                <div class="cake-message">happy birthday ♡</div>
+              </div>
+              <div class="cake-plate"></div>
+              <div class="cut-line"></div>
+            </div>
+          </div>
+
+          <div class="drag-tool lighter" id="lighter" role="button" tabindex="0" aria-label="Drag lighter to candles">
+            <span class="lighter-flame"></span>
+            <span class="lighter-top"></span>
+            <span class="lighter-body">♡</span>
+            <small>drag me</small>
+          </div>
+
+          <div class="blow-controls glass" id="blowControls" hidden>
+            <button class="mic-button" id="micButton">
+              <span>🎤</span>
+              Blow the candles
+            </button>
+            <button class="fallback-button" id="fallbackBlow">I Blew the Candles</button>
+            <p class="mic-status" id="micStatus">Make a wish, then blow gently toward your microphone.</p>
+          </div>
+
+          <div class="drag-tool knife" id="knife" role="button" tabindex="0" aria-label="Drag knife across cake" hidden>
+            <span class="knife-blade"></span><span class="knife-handle">♡</span>
+            <small>slice the cake</small>
+          </div>
+        </div>
+
+        <div class="cake-message-final glass" id="cakeFinal" aria-hidden="true">
+          <span class="mini-sparkles">✦　˚　✧</span>
+          <h1>Happy Birthday My Love <span class="beat">♥</span></h1>
+          <p>May your smile never fade.</p>
+          <div class="cat-confetti">ฅ^•ﻌ•^ฅ　🎉　ฅ^•ﻌ•^ฅ</div>
+        </div>
+      </section>
+
+      <!-- PAGE 5 -->
+      <section class="page letter-page" id="letter" data-page="letter" hidden>
+        <div class="paper-texture"></div>
+        <div class="petal-layer" aria-hidden="true"></div>
+        <div class="letter-shell">
+          <div class="letter-intro">
+            <span class="eyebrow">from my heart to yours</span>
+            <h1>I have something to tell you...</h1>
+          </div>
+
+          <button class="photo-reveal" id="photoReveal" aria-label="Reveal our picture">
+            <div class="photo-placeholder">
+    <img src="assets/our-photo.jpg" alt="Our Picture">
+</div>
+            <div class="photo-overlay">
+              <span>Tap our picture</span>
+              <strong>♥</strong>
+            </div>
+            <span class="tape tape-left"></span>
+            <span class="tape tape-right"></span>
+          </button>
+
+          <article class="love-letter" id="loveLetter" aria-hidden="true">
+            <span class="letter-bow">୨୧</span>
+            <p>My Love,</p>
+
+<p>Happiest Birthday to you, my dearest Shradhanjali Tripathy. ❤️</p>
+
+<p>
+Being by your side has always been my favorite place to be, and every moment I spend with you becomes one of my happiest memories.
+</p>
+
+<p>
+Your smile has always been my own wonder of the world. You are my comfort, my happiness, my favorite good morning message, and my favorite good night message. You have this beautiful way of turning ordinary moments into memories I want to keep forever.
+</p>
+
+<p>
+Thank you for loving me, believing in me, and standing beside me during my hardest and lowest moments. Your support means more to me than words could ever express.
+</p>
+
+<p>
+No matter what happens in life, I promise I'll always be by your side. As your boyfriend, your future husband, your mentor whenever you need guidance, your chef whenever you're hungry, your best friend, your biggest supporter, and whatever person you need me to be—I will always be there for you.
+</p>
+
+<p>
+I promise to keep you smiling, make you laugh, protect your heart, and give you the very best of everything I possibly can.
+</p>
+
+<p>
+On this special day, I pray that every wish you make comes true, every dream you chase becomes reality, and that your life is always filled with happiness, peace, laughter, and love. I hope you never have to face pain alone or lose that beautiful smile that brightens my world.
+</p>
+
+<p>
+Happy Birthday, my little Princess. 👑❤️
+</p>
+
+<p>
+I love you more than words could ever tell you, more than distance could ever separate us, and more than time could ever change.
+</p>
+
+<p class="signature">
+Forever and Always,<br>
+<strong>Divyansh ❤️</strong>
+</p>
+          </article>
+
+          <div class="love-you" id="loveYou" aria-hidden="true">
+            <span>I Love You</span>
+            <div class="heart-pulse">♥</div>
+          </div>
+
+          <section class="ending glass" id="ending" aria-hidden="true">
+            <span class="mini-sparkles">✦　˚　✧</span>
+            <h2>Our story has just begun...</h2>
+            <p class="countdown-label">Counting down to your next birthday</p>
+            <div class="countdown" id="countdown">
+              <div><strong id="days">000</strong><span>days</span></div>
+              <div><strong id="hours">00</strong><span>hours</span></div>
+              <div><strong id="minutes">00</strong><span>mins</span></div>
+              <div><strong id="seconds">00</strong><span>secs</span></div>
+            </div>
+            <p class="keep-smiling">Until then...<br /><strong>Keep smiling ♥</strong></p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="transition-overlay" id="transitionOverlay" aria-hidden="true">
+      <div class="transition-heart">♥</div>
+    </div>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    <div class="toast glass" id="toast" role="status"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
